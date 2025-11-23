@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Event Handling</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+<h1>JavaScript Event Handling Examples</h1>
+
+<!-- Form Validation -->
+<section>
+<h2>a. Registration Form Validation</h2>
+<form id="regForm" onsubmit="return validateForm()">
+<input type="text" id="name" placeholder="Enter your name">
+<input type="email" id="email" placeholder="Enter your email">
+<input type="password" id="password" placeholder="Enter password">
+<button type="submit">Submit</button>
+<p id="formOutput"></p>
+</form>
+</section>
+
+<!-- Open new window -->
+<section>
+<h2>b. Open a new window</h2>
+<button onclick="openWindow()">Open Wikipedia</button>
+</section>
+
+<!-- Change background -->
+<section>
+<h2>c. Background Color Changer</h2>
+<button onclick="changeColor()">Change Background</button>
+</section>
+
+<!-- Calendar -->
+<section>
+<h2>d. Display Calendar</h2>
+<input type="number" id="year" placeholder="Year" min="1900" max="2100" value="2025">
+<select id="month">
+<script>
+for(let i=0;i<12;i++){
+    document.write(`<option value="${i}">${new Date(0, i).toLocaleString('default',{month:'long'})}</option>`);
+}
+</script>
+</select>
+<button onclick="showCalendar()">Show Calendar</button>
+<div id="calendarBox"></div>
+</section>
+
+<!-- Mouse Over -->
+<section>
+<h2>e. Mouse Over Event</h2>
+<div id="hoverBox" onmouseover="hoverEffect()" onmouseout="removeHover()">
+Hover Over Me!
+</div>
+</section>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>Number Operations</title></head>
+<body>
+<h1>Number Operations</h1>
+
+<input id="numberInput" placeholder="Enter Number">
+<button onclick="calculateFactorial()">Factorial</button>
+<button onclick="generateFibonacci()">Fibonacci</button>
+<button onclick="findPrimes()">Prime</button>
+<button onclick="checkPalindrome()">Palindrome</button>
+
+<p id="result"></p>
+
+<script>
+function calculateFactorial(){
+ let n = +numberInput.value, f=1;
+ for(let i=1;i<=n;i++) f*=i;
+ result.innerText = `Factorial = ${f}`;
+}
+
+function generateFibonacci(){
+ let n = +numberInput.value;
+ let arr=[0,1];
+ for(let i=2;i<n;i++) arr[i]=arr[i-1]+arr[i-2];
+ result.innerText = arr.join(", ");
+}
+
+function checkPalindrome(){
+ let str = numberInput.value;
+ result.innerText = (str === str.split('').reverse().join('')) ? "Palindrome" : "Not Palindrome";
+}
+</script>
+</body>
+</html>
