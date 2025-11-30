@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login & Logout in One HTML File</title>
+<style>
+    body { font-family: Arial; padding: 20px; }
+    .page { display: none; }
+    .active { display: block; }
+    input, button { margin-top: 10px; padding: 8px; width: 200px; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="page active">
+    <h2>Login</h2>
+    <label>Username:</label><br>
+    <input type="text" id="username"><br>
+
+    <label>Password:</label><br>
+    <input type="password" id="password"><br>
+
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- HOME PAGE -->
+<div id="homePage" class="page">
+    <h2>Welcome!</h2>
+    <p>You are logged in.</p>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<!-- LOGOUT PAGE -->
+<div id="logoutPage" class="page">
+    <h2>You have been logged out!</h2>
+    <button onclick="showLogin()">Login Again</button>
+</div>
+
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (user === "" || pass === "") {
+        alert("Please enter username and password");
+        return;
+    }
+
+    // Fake login success
+    document.getElementById("loginPage").classList.remove("active");
+    document.getElementById("homePage").classList.add("active");
+}
+
+function logout() {
+    document.getElementById("homePage").classList.remove("active");
+    document.getElementById("logoutPage").classList.add("active");
+}
+
+function showLogin() {
+    document.getElementById("logoutPage").classList.remove("active");
+    document.getElementById("loginPage").classList.add("active");
+}
+</script>
+
+</body>
+</html>
